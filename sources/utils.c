@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pschmunk <pschmunk@student.42wolfsburg.    +#+  +:+       +#+        */
+/*   By: pschmunk <pschmunk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/16 13:25:22 by pschmunk          #+#    #+#             */
-/*   Updated: 2024/04/02 17:47:52 by pschmunk         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:20:34 by pschmunk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,7 @@ void	set_camera(t_data *data, char axis, int distance, int cam_size)
 		data->y_cam = data->y_p - distance;
 		if (data->y_p - distance <= 0)
 			data->y_cam = 0;
+		else if (cam_size >= data->y_tiles) {}
 		else if (data->y_p + distance >= data->y_tiles)
 			data->y_cam = data->y_tiles - cam_size;
 	}
@@ -67,6 +68,7 @@ void	set_camera(t_data *data, char axis, int distance, int cam_size)
 		data->x_cam = data->x_p - distance;
 		if (data->x_p - distance <= 0)
 			data->x_cam = 0;
+		else if (cam_size >= data->x_tiles) {}
 		else if (data->x_p + distance >= data->x_tiles)
 			data->x_cam = data->x_tiles - cam_size;
 	}
